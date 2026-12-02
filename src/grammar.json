@@ -32,6 +32,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "comment"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "subtitle"
               }
             ]
@@ -249,6 +253,10 @@
                         "name": "_override"
                       },
                       {
+                        "type": "SYMBOL",
+                        "name": "comment"
+                      },
+                      {
                         "type": "ALIAS",
                         "content": {
                           "type": "STRING",
@@ -288,6 +296,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "_override"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "comment"
                 },
                 {
                   "type": "ALIAS",
@@ -346,6 +358,10 @@
           "value": "[^<{\\r\\n]+"
         }
       }
+    },
+    "comment": {
+      "type": "PATTERN",
+      "value": "\\{\\\\[^}\\r\\n]*\\}"
     },
     "_tag": {
       "type": "CHOICE",

@@ -62,13 +62,13 @@ Font and color overrides mixed with HTML
     (index)
     (timing (timestamp) (timestamp))
     (text
-      (text_line (text_content) (text_content))
+      (text_line (comment) (text_content))
       (text_line
         (color_override) (font_name_override) (font_size_override)
         (bold_tag) (text_content) (bold_tag)))))
 
 ==================
-Invalid and incomplete overrides remain text
+Unknown overrides become comments and incomplete overrides remain text
 ==================
 1
 00:00:01,000 --> 00:00:02,000
@@ -87,10 +87,8 @@ Invalid and incomplete overrides remain text
     (timing (timestamp) (timestamp))
     (text
       (text_line
-        (text_content) (text_content) (text_content) (text_content)
-        (text_content) (text_content) (text_content) (text_content)
-        (text_content) (text_content) (text_content) (text_content)
-        (text_content) (text_content))
+        (comment) (comment) (comment) (comment)
+        (comment) (comment) (comment))
       (text_line (text_content) (text_content))))
   (subtitle
     (index)

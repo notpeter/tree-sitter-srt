@@ -97,6 +97,45 @@ const invalid = [
   ['long milliseconds', cue.replace('01,000', '01,0000')],
 ];
 
+const comments = [
+  ['inline comment', cue.replace('Hello!', String.raw`Hello {\translator note} world`), 1, 1],
+  ['comment-only text', cue.replace('Hello!', String.raw`{\translator note}`), 1, 1],
+  ['empty and adjacent comments', cue.replace('Hello!', String.raw`{\}{\note}{literal}`), 2, 1],
+  ['formatting inside comment', cue.replace('Hello!', String.raw`{\note <i>hidden</i>}`), 1, 1],
+  ['comment and override', cue.replace('Hello!', String.raw`{\note}{\an8}Hello`), 1, 1],
+  ['comments outside cues', `{\\before}\n\n${cue}\n\n{\\between}\n\n${cue}\n\n{\\after}`, 3, 2],
+  ['comment-only document', String.raw`{\note}`, 1, 0],
+  ['unclosed comment at boundary', cue.replace('Hello!', `{\\unfinished\n\n${cue}`), 0, 2],
+  ['comment with CRLF', cue.replace('Hello!', '{\\note}\nHello').replaceAll('\n', '\r\n'), 1, 1],
+];
+
+for (const [name, source, count, subtitles] of comments) {
+  test(name, () => {
+    const result = parse(source);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.doesNotMatch(result.stdout, /\b(?:ERROR|MISSING)\b/);
+    assert.equal((result.stdout.match(/\(comment\b/g) || []).length, count);
+    assert.equal((result.stdout.match(/\(subtitle\b/g) || []).length, subtitles);
+    assert.doesNotMatch(result.stdout, /\(italic_tag\b/);
+    if (name === 'comment and override') {
+      assert.match(result.stdout, /\(alignment_override\b/);
+    }
+  });
+}
+
+test('comment highlighting', () => {
+  const file = path.join(directory, 'comment.srt');
+  writeFileSync(file, cue.replace('Hello!', String.raw`{\note <i>hidden</i>}`));
+  const result = spawnSync('tree-sitter', ['query', 'queries/highlights.scm', file], {
+    cwd: path.resolve(__dirname, '..'),
+    encoding: 'utf8',
+  });
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal((result.stdout.match(/capture: \d+ - comment,/g) || []).length, 1);
+  assert.doesNotMatch(result.stdout, /capture: \d+ - tag,/);
+});
+
 const overrides = [
   ['all alignment positions', Array.from({length: 9}, (_, i) => `{\\an${i + 1}}`).join(''), {alignment_override: 9}],
   ['integer position', String.raw`{\pos(100,200)}Text`, {position_override: 1}],

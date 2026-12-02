@@ -14,7 +14,7 @@ module.exports = grammar({
   rules: {
     document: $ => seq(
       optional($._byte_order_mark),
-      repeat(choice($._blank_line, $._horizontal_space, $.subtitle)),
+      repeat(choice($._blank_line, $._horizontal_space, $.comment, $.subtitle)),
     ),
 
     subtitle: $ => prec.right(1, seq(
@@ -48,11 +48,11 @@ module.exports = grammar({
       choice(
         alias($._text_start, $.text_content),
         seq(optional($._horizontal_space), choice(
-          $._tag, $._override, alias('<', $.text_content), alias('{', $.text_content),
+          $._tag, $._override, $.comment, alias('<', $.text_content), alias('{', $.text_content),
         )),
       ),
       repeat(choice(
-        $.text_content, $._tag, $._override,
+        $.text_content, $._tag, $._override, $.comment,
         alias('<', $.text_content), alias('{', $.text_content),
       )),
       optional($._newline),
@@ -60,6 +60,8 @@ module.exports = grammar({
 
     _text_start: _ => token(prec(1, /[^<{\r\n]+/)),
     text_content: _ => token(prec(2, /[^<{\r\n]+/)),
+
+    comment: _ => /\{\\[^}\r\n]*\}/,
 
     _tag: $ => choice(
       $.italic_tag, $.bold_tag, $.underline_tag, $.strikethrough_tag, $.font_tag,

@@ -29,7 +29,7 @@ A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for
 - LF and CRLF line endings, an initial UTF-8 BOM, leading/trailing blank lines,
   and a final text line without a newline are supported.
 - Each `text_line` includes its line ending, when present, and contains
-  `text_content` nodes and formatting tag nodes. Text indentation, punctuation,
+  `text_content`, comment, and formatting tag nodes. Text indentation, punctuation,
   Unicode, and formatting are preserved verbatim.
 - Case-insensitive `<i>`, `<b>`, `<u>`, `<s>`, and `<font color="#aabbdd">` tags and
   their closing tags produce `italic_tag`, `bold_tag`, `underline_tag`,
@@ -58,10 +58,13 @@ are recognized as individual, highlighted nodes:
 Recognized overrides expose brace tokens, and position overrides also expose
 parenthesis tokens. Editors can use `queries/brackets.scm` for matching.
 
-Each recognized override has its own pair of braces. Combined blocks such as
-`{\an8\i1}`, unknown commands, and malformed overrides remain text. Overrides
-cannot span text lines. The parser identifies these instructions but does not
-render their effects.
+Each recognized override has its own pair of braces. Other closed `{\...}`
+blocks, including unknown commands and combined blocks such as `{\an8\i1}`,
+produce `comment` nodes highlighted as comments. Comments are allowed within
+cue text and outside cues. They end at the first `}` and cannot span text lines;
+unclosed blocks remain text within cues. Formatting inside comments is not
+parsed. Overrides also cannot span text lines. The parser identifies these
+instructions but does not render their effects.
 
 This grammar checks syntax. It does not enforce sequential indices, timing
 order, duration, or line-length limits. Missing blank separators make subsequent

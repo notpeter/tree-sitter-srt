@@ -36,6 +36,7 @@ const cases = [
   ['unknown and incomplete tags', '<unknown>x</unknown> <i <font color="broken', ''],
   ['malformed attributes', '<fontcolor=red><font color=><font size="2"><i class=x></font x>', ''],
   ['malformed overrides', String.raw`{\an0}{\an10}{\pos(1,)}{\fs24.}{\fn}{\i2}{\an8\i1}`, ''],
+  ['formatting inside comments', String.raw`{\note <i>hidden</i> (text)}`, ''],
   ['incomplete construct before cue boundary', '{\\pos(1,\n\n2\n00:00:03,000 --> 00:00:04,000\n<i>x</i>', '<><>'],
 ];
 
