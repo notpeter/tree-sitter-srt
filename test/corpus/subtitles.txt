@@ -1,0 +1,326 @@
+==================
+Empty document
+==================
+
+---
+
+(document)
+
+==================
+Single subtitle
+==================
+1
+00:00:01,000 --> 00:00:03,500
+Hello, world!
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)))))
+
+==================
+Multiple subtitles and multiple text lines
+==================
+1
+00:00:01,000 --> 00:00:03,500
+First line.
+Second line.
+
+2
+00:00:04,000 --> 00:00:06,250
+Another subtitle.
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content))
+      (text_line
+        (text_content))))
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)))))
+
+==================
+Numeric and timestamp-like dialogue
+==================
+12
+00:00:01,000 --> 00:00:03,000
+123
+00:00:04,000 --> 00:00:05,000
+The arrow --> is dialogue here.
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content))
+      (text_line
+        (text_content))
+      (text_line
+        (text_content)))))
+
+==================
+Inline formatting and literal punctuation
+==================
+1
+00:00:01,000 --> 00:00:02,000
+<i>Italic</i> <b>bold</b> <u>underlined</u>
+<font color="#ffffff">Color</font> &amp; 2 < 3
+{\an8}Positioned text
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (italic_tag)
+        (text_content)
+        (italic_tag)
+        (text_content)
+        (bold_tag)
+        (text_content)
+        (bold_tag)
+        (text_content)
+        (underline_tag)
+        (text_content)
+        (underline_tag))
+      (text_line
+        (font_tag)
+        (text_content)
+        (font_tag)
+        (text_content)
+        (text_content)
+        (text_content))
+      (text_line
+        (alignment_override)
+        (text_content)))))
+
+==================
+Long hours and nonsequential indices
+==================
+0007
+100:00:00,000-->100:59:59,999
+Long recording.
+
+42
+00:00:00,000 --> 00:00:01,000
+Indices are syntax, not sequence validation.
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content))))
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)))))
+
+==================
+Period and mixed timestamp separators
+==================
+1
+00:00:01.000 --> 00:00:02.500
+Non-standard timestamps.
+
+2
+00:00:03,000 --> 00:00:04.250
+Mixed separators.
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content))))
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)))))
+
+==================
+Nested formatting across lines
+==================
+1
+00:00:01,000 --> 00:00:02,000
+<i>First <b>bold</b> line
+Second <u>underlined</u> line</i>
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (italic_tag)
+        (text_content)
+        (bold_tag)
+        (text_content)
+        (bold_tag)
+        (text_content))
+      (text_line
+        (text_content)
+        (underline_tag)
+        (text_content)
+        (underline_tag)
+        (text_content)
+        (italic_tag)))))
+
+==================
+Case insensitive tags and font colors
+==================
+1
+00:00:01,000 --> 00:00:02,000
+<I>Italic</I><B>Bold</B><U>Underline</U>
+<FONT COLOR='#aabbdd'>Color</FONT>
+<font color=red>Named color</font>
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (italic_tag)
+        (text_content)
+        (italic_tag)
+        (bold_tag)
+        (text_content)
+        (bold_tag)
+        (underline_tag)
+        (text_content)
+        (underline_tag))
+      (text_line
+        (font_tag)
+        (text_content)
+        (font_tag))
+      (text_line
+        (font_tag)
+        (text_content)
+        (font_tag)))))
+
+==================
+Incomplete and unsupported tags remain text
+==================
+1
+00:00:01,000 --> 00:00:02,000
+2 < 3 <unknown>text</unknown>
+<font color="unfinished
+<i
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)
+        (text_content)
+        (text_content)
+        (text_content)
+        (text_content)
+        (text_content)
+        (text_content))
+      (text_line
+        (text_content)
+        (text_content))
+      (text_line
+        (text_content)
+        (text_content)))))
+
+==================
+Leading and repeated blank lines
+==================
+
+
+1
+00:00:01,000 --> 00:00:02,000
+First.
+
+
+
+2
+00:00:02,000 --> 00:00:03,000
+Second.
+
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content))))
+  (subtitle
+    (index)
+    (timing
+      (timestamp)
+      (timestamp))
+    (text
+      (text_line
+        (text_content)))))

@@ -1,0 +1,284 @@
+[
+  {
+    "type": "alignment_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bold_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bold_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "color_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "document",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "subtitle",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "font_name_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "font_size_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "font_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "italic_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "italic_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "position_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "strikethrough_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "strikethrough_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "subtitle",
+    "named": true,
+    "fields": {
+      "index": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "index",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      },
+      "timing": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "timing",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "text",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "text_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "alignment_override",
+          "named": true
+        },
+        {
+          "type": "bold_override",
+          "named": true
+        },
+        {
+          "type": "bold_tag",
+          "named": true
+        },
+        {
+          "type": "color_override",
+          "named": true
+        },
+        {
+          "type": "font_name_override",
+          "named": true
+        },
+        {
+          "type": "font_size_override",
+          "named": true
+        },
+        {
+          "type": "font_tag",
+          "named": true
+        },
+        {
+          "type": "italic_override",
+          "named": true
+        },
+        {
+          "type": "italic_tag",
+          "named": true
+        },
+        {
+          "type": "position_override",
+          "named": true
+        },
+        {
+          "type": "strikethrough_override",
+          "named": true
+        },
+        {
+          "type": "strikethrough_tag",
+          "named": true
+        },
+        {
+          "type": "text_content",
+          "named": true
+        },
+        {
+          "type": "underline_override",
+          "named": true
+        },
+        {
+          "type": "underline_tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "timing",
+    "named": true,
+    "fields": {
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "timestamp",
+            "named": true
+          }
+        ]
+      },
+      "start": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "timestamp",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "underline_override",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "underline_tag",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-->",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": ">",
+    "named": false
+  },
+  {
+    "type": "\\pos",
+    "named": false
+  },
+  {
+    "type": "index",
+    "named": true
+  },
+  {
+    "type": "text_content",
+    "named": true
+  },
+  {
+    "type": "timestamp",
+    "named": true
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
+    "named": false
+  }
+]

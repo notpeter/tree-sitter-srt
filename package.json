@@ -1,0 +1,13 @@
+{
+  "name": "tree-sitter-srt",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for SubRip subtitles",
+  "keywords": ["tree-sitter", "srt", "subrip", "subtitles"],
+  "files": ["grammar.js", "tree-sitter.json", "src/**", "queries/**", "bindings/c/**", "Makefile", "CMakeLists.txt"],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test && node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "author": {"name": "Peter Tripp", "url": "https://github.com/notpeter"}
+}

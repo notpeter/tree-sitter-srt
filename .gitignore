@@ -1,0 +1,9 @@
+node_modules/
+build/
+*.so
+*.dylib
+*.dll
+*.wasm
+*.o
+*.a
+/tree-sitter-srt.pc

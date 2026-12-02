@@ -1,0 +1,13 @@
+1
+00:00:01,000 --> 00:00:03,500
+Hello, world!
+This is a second line.
+
+2
+00:00:04.000 --> 00:00:06.250
+<i>Italic</i>, <b>bold</b>, and <u>underline</u>.
+<font color="#aabbdd">Colored text.</font>
+<s>Strikethrough.</s>
+{\an8}{\pos(100,200)}Positioned text.
+{\i1}Italic{\i0} {\b1}Bold{\b0} {\u1}Underline{\u0} {\s1}Strike{\s0}
+{\c&HddbbAA&}{\fnArial Black}{\fs24}Styled text.

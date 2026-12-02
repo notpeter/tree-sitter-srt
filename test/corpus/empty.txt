@@ -1,0 +1,71 @@
+==================
+Empty cue
+==================
+1
+00:00:01,000 --> 00:00:02,000
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp))))
+
+==================
+Consecutive empty cues before dialogue
+==================
+1
+00:00:01,000 --> 00:00:02,000
+
+
+
+2
+00:00:02,000 --> 00:00:03,000
+
+
+3
+00:00:03,000 --> 00:00:04,000
+Hello!
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp)))
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp)))
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp))
+    (text (text_line (text_content)))))
+
+==================
+Empty cue between dialogue cues
+==================
+1
+00:00:01,000 --> 00:00:02,000
+Before.
+
+2
+00:00:02,000 --> 00:00:03,000
+
+3
+00:00:03,000 --> 00:00:04,000
+After.
+
+---
+
+(document
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp))
+    (text (text_line (text_content))))
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp)))
+  (subtitle
+    (index)
+    (timing (timestamp) (timestamp))
+    (text (text_line (text_content)))))
